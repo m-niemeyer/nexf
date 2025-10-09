@@ -1,8 +1,333 @@
 <!DOCTYPE html>
 <html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="NExF: Learning Neural Exposure Fields for View Synthesis.">
+  <meta name="keywords" content="RadSplat">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NExF: Learning Neural Exposure Fields for View Synthesis</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+
+  <!-- Image Comparison Slider -->
+  <!-- https://github.com/sneas/img-comparison-slider -->
+  <script defer src="https://cdn.jsdelivr.net/npm/img-comparison-slider@8/dist/index.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/img-comparison-slider@8/dist/styles.css" />
+
+
+  <link rel="icon" href="./static/images/favicon.ico">
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+</head>
 <body>
 
-<h1>NExF</h1>
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">
+            <span style="font-weight: 1000;">NeXF:</span>
+            <span>Learning Neural Exposure Fields for View Synthesis</span>
+          </h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://m-niemeyer.github.io/" target="_blank">Michael Niemeyer</a>,</span>
+            <span class="author-block">
+              <a href="https://campar.in.tum.de/Main/FabianManhardt" target="_blank">Fabian Manhardt</a>,</span>
+            <span class="author-block">
+              <a href="http://www.lix.polytechnique.fr/Labo/Marie-Julie.RAKOTOSAONA/" target="_blank">Marie-Julie Rakotosaona</a>,
+            </span>
+            <span class="author-block">
+              <a href="https://moechsle.github.io" target="_blank">Michael Oechsle</a>,
+            </span>            <span class="author-block">
+              <a href="https://ait.ethz.ch/people/ctsalico" target="_blank">Christina Tsalicoglou</a>,
+            </span>            <span class="author-block">
+              <a href="https://scholar.google.com/citations?user=ml3laqEAAAAJ&hl=ja" target="_blank">Keisuke Tateno</a>,
+            </span>
+            </span>            <span class="author-block">
+              <a href="https://jonbarron.info" target="_blank">Jonathan T. Barron</a>,
+          </span>            <span class="author-block">
+            <a href="https://federicotombari.github.io/" target="_blank">Federico Tombari</a>
+          </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Google</span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Conference on Neural Information Processing Systems (NeurIPS) 2025</span>
+          </div>
+
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a href="https://m-niemeyer.github.io/nexf/static/pdf/niemeyer2025nexf.pdf"
+                   class="external-link button is-normal is-rounded is-dark" target="_blank">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <!-- <span class="link-block">
+                <a href="http://arxiv.org/abs/2403.13806" target="_blank"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <video id="teaser" autoplay muted loop playsinline controls width="100%">
+        <source src="./static/videos/teaser_vid.mp4"
+                type="video/mp4">
+      </video>
+      <h2 class="subtitle has-text-centered">
+          NExF learns optimal exposure for every 3D point to create consistent, photorealistic views of scenes with challenging high-dynamic-range lighting.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Recent advances in neural scene representations have led to unprecedented quality in 3D reconstruction and view synthesis. Despite achieving high-quality results for common benchmarks with curated data, outputs often degrade for data that contain per image variations such as strong exposure changes, present, e.g., in most scenes with indoor and outdoor areas or rooms with windows. In this paper, we introduce Neural Exposure Fields (NExF), a novel technique for robustly reconstructing 3D scenes with high quality and 3D-consistent appearance from challenging real-world captures. In the core, we propose to learn a neural field predicting an optimal exposure value per 3D point, enabling us to optimize exposure along with the neural scene representation. While capture devices such as cameras select optimal exposure per image/pixel, we generalize this concept and perform optimization in 3D instead. This enables accurate view synthesis in high dynamic range scenarios, bypassing the need of post-processing steps or multi-exposure captures. Our contributions include a novel neural representation for exposure prediction, a system for joint optimization of the scene representation and the exposure field via a novel neural conditioning mechanism, and demonstrated superior performance on challenging real-world data. We find that our approach trains faster than prior works and produces state-of-the-art results on several benchmarks improving by over 55% over best-performing baselines.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Method Overview</h2>
+    <div class="is-centered has-text-centered"><img src="static/images/method.svg" alt="SVG mit img laden" width="100%"></div>
+    <p style="padding-top: 0.5rem; padding-bottom: 0.5rem;">
+        Given images with inconsistent exposure, our method learns a 3D map of the ideal exposure for the entire scene. During rendering, it uses this map instead of the original camera settings to produce well-exposed and consistently lit views from any viewpoint.
+    </p>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Baseline Comparison</h2>
+    <h3 class="title is-4">Kitchen Scene</h3>
+    <div class="columns is-centered">
+      <div class="column">
+        <div class="content">
+            <h4 class="is-4 has-text-centered">Ignore Exposure</h4>
+            <video autoplay controls muted loop playsinline height="100%">
+             <source src="./static/videos/kitchen_ignore_overlay_zoom_box.mp4"
+                      type="video/mp4">
+            </video>
+            <h4 class="has-text-centered">HDRNeRF</h4>
+            <video autoplay controls muted loop playsinline height="100%">
+              <source src="./static/videos/kitchen_hdrnerf_overlay_zoom_box.mp4"
+                      type="video/mp4">
+            </video>
+        </div>
+      </div>
+      <div class="column">
+        <div class="columns is-centered">
+          <div class="column content">
+            <h4 class="has-text-centered">GLO Embeddings</h4>
+            <video autoplay controls muted loop playsinline height="100%">
+              <source src="./static/videos/kitchen_affineglo128_overlay_zoom_box.mp4"
+                      type="video/mp4">
+            </video>
+            <h4 class="has-text-centered">NeXF (Ours)</h4>
+            <video autoplay controls muted loop playsinline height="100%">
+              <source src="./static/videos/kitchen_ours_overlay_zoom_box.mp4"
+                      type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+    </div>
+     <h3 class="title is-4">Livingroom Scene</h3>
+    <div class="columns is-centered">
+      <div class="column">
+        <div class="content">
+            <h4 class="is-4 has-text-centered">Ignore Exposure</h4>
+            <video autoplay controls muted loop playsinline height="100%">
+             <source src="./static/videos/living_ignore_overlay_zoom_box.mp4"
+                      type="video/mp4">
+            </video>
+            <h4 class="has-text-centered">HDRNeRF</h4>
+            <video autoplay controls muted loop playsinline height="100%">
+              <source src="./static/videos/living_hdrnerf_overlay_zoom_box.mp4"
+                      type="video/mp4">
+            </video>
+        </div>
+      </div>
+      <div class="column">
+        <div class="columns is-centered">
+          <div class="column content">
+            <h4 class="has-text-centered">GLO Embeddings</h4>
+            <video autoplay controls muted loop playsinline height="100%">
+              <source src="./static/videos/living_affineglo128_overlay_zoom_box.mp4"
+                      type="video/mp4">
+            </video>
+            <h4 class="has-text-centered">NeXF (Ours)</h4>
+            <video autoplay controls muted loop playsinline height="100%">
+              <source src="./static/videos/living_ours_overlay_zoom_box.mp4"
+                      type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+    </div>
+       <span style="margin-top: 0cm;">
+        While ignoring exposure leads to degenerated view synthesis, both HDRNeRF and GLO Embeddings lead to better results but they still produce over- and underexposed scene parts. In contrast, our model leads to well-exposed colors for the entire scene. To ensure a fair comparison, all methods use the same ZipNeRF backbone.
+      </span>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Neural Exposure Field Visualization</h2>
+    <div class="columns is-centered">
+
+      <div class="column">
+        <div class="content">
+            <video autoplay controls muted loop playsinline height="100%">
+              <source src="./static/videos/kitchen_ours_.mp4"
+                      type="video/mp4">
+            </video>
+            <video autoplay controls muted loop playsinline height="100%">
+              <source src="./static/videos/living_ours_.mp4"
+                      type="video/mp4">
+            </video>
+        </div>
+      </div>
+      <div class="column">
+        <div class="columns is-centered">
+          <div class="column content">
+            <video autoplay controls muted loop playsinline height="100%">
+              <source src="./static/videos/kitchen_ours__exposure.mp4"
+                      type="video/mp4">
+            </video>
+            <video autoplay controls muted loop playsinline height="100%">
+              <source src="./static/videos/living_ours__exposure.mp4"
+                      type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+    </div>
+      <p>
+        Instead of a single exposure per image, we optimize a 3D neural exposure field predicting optimal exposure in 3D leading to well-exposed colors for all scene parts (see e.g. short exposure (dark) for outdoor and longer exposure (white) for indoor parts above).
+      </p>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Exposure-Conditioned View Synthesis</h2>
+    <div class="columns is-centered">
+
+      <div class="column">
+        <div class="content">
+            <video autoplay controls muted loop playsinline width="100%">
+              <source src="./static/videos/hdrnerf/bath.mp4"
+                      type="video/mp4">
+            </video>
+            <video autoplay controls muted loop playsinline width="100%">
+              <source src="./static/videos/hdrnerf/cat.mp4"
+                      type="video/mp4">
+            </video>
+        </div>
+      </div>
+      <div class="column">
+        <div class="columns is-centered">
+          <div class="column content">
+            <video autoplay controls muted loop playsinline width="100%">
+              <source src="./static/videos/hdrnerf/living.mp4"
+                      type="video/mp4">
+            </video>
+            <video autoplay controls muted loop playsinline width="100%">
+              <source src="./static/videos/hdrnerf/sponza.mp4"
+                      type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+        <div class="column">
+        <div class="columns is-centered">
+          <div class="column content">
+            <video autoplay controls muted loop playsinline width="100%">
+              <source src="./static/videos/hdrnerf/dog.mp4"
+                      type="video/mp4">
+            </video>
+            <video autoplay controls muted loop playsinline width="100%">
+              <source src="./static/videos/hdrnerf/dinner.mp4"
+                      type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+    </div>
+      <p>
+        Our model further allows for providing input exposure at test time, faithfully adhering to the input exposure for both in-distribution and out-of-distribution exposure. 
+      </p>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@inproceedings{niemeyer2025nexf,
+  author    = {Niemeyer, Michael and Manhardt, Fabian and Rakotosaona, Marie-Julie and Oechsle, Michael and Tsalicoglou, Christina and Tateno, Keisuke and Barron, Johnathan T. and Tombari, Federico},
+  title     = {Learning Neural Exposure Fields for View Synthesis},
+  booktitle   = {International Conference on Neural Information Processing Systems (NeurIPS)},
+  year      = {2025},
+}</code></pre>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop content">
+    <h2 class="title">Acknowledgements</h2>
+    <p>
+      We would like to thank Peter Zhizhin,
+Peter Hedman, and Daniel Duckworth for fruitful discussions and advice, and Cengiz Oztireli
+for reviewing the draft.
+The results we show above are from the <a href="https://jonbarron.info/zipnerf/" target="_blank">ZipNeRF</a> dataset. 
+The website is built on top of the <a href="https://nerfies.github.io/" target="_blank">Nerfies template</a> and uses the <a href="https://github.com/sneas/img-comparison-slider" target="_blank">image slider</a>.
+    </p>
+  </div>
+</section>
 
 </body>
 </html>
